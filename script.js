@@ -1,0 +1,600 @@
+/* =========================================
+   script.js — Calculs, langues et interactions
+   ========================================= */
+
+const I18N = {
+  fr:{
+    title:"Calcul de Moyenne", subtitle:"2ème année prépa — Académie Navale",
+    s1:"Semestre 1", s2:"Semestre 2", result:"Résultat", general:"Moyenne générale",
+    test:"Test", tp:"TP", ds:"DS", ex:"Examen", avg:"Moyenne", coef:"coef",
+    module:"Module", subject:"Matière", semAvg:"Moyenne du semestre",
+    totalCoef:"Total coef", complete:"matières complètes", of:"sur",
+    provisional:"Moyenne provisoire (calculée sur les matières complètes uniquement)",
+    needExam:"Note minimale à l'examen pour avoir 10/20 :",
+    impossible:"Impossible d'atteindre 10/20 dans cette matière (même avec 20 à l'examen).",
+    already:"10/20 assuré même avec 0 à l'examen 👌",
+    reset:"Tout effacer", resetAll:"Tout effacer", print:"Imprimer",
+    confirmReset:"Effacer toutes les notes de ce semestre ?",
+    confirmAll:"Effacer toutes les notes (S1 et S2) ?",
+    noData:"Remplis tes notes dans les onglets Semestre 1 et Semestre 2 pour voir ton résultat.",
+    m:["Très bien","Bien","Assez bien","Passable","Insuffisant"],
+    detail:"Détail par module", admis:"ADMIS", ajourne:"AJOURNÉ", decision:"Décision", toPass:"Il te manque",
+    points:"point(s)",
+    footer:"Les notes sont enregistrées automatiquement sur ton appareil. • Moyenne générale = (2 × S1 + 3 × S2) / 5",
+    // Simulation
+    simTitle:"Simulation : combien te faut-il au Semestre 2 ?",
+    simSub:"Calculée à partir de ta moyenne du Semestre 1 :",
+    target:"Objectif", simOk:"Assuré ✅", simKo:"Impossible ❌",
+    simCustom:"Ton objectif personnel :", simNeed:"il te faut", simAtS2:"au S2",
+    simNoS1:"Remplis d'abord tes notes du Semestre 1 pour voir la simulation.",
+    simProv:"⚠️ Semestre 1 incomplet : simulation provisoire.",
+    s2Need:"Pour être admis, il te faut au moins", s2NeedEnd:"de moyenne au Semestre 2.",
+    s2Ok:"Admission assurée même avec 0 au Semestre 2 👌",
+    s2Ko:"Même avec 20 au Semestre 2, impossible d'atteindre 10 de moyenne générale.",
+    // Mode simulation par note
+    simMode:"Mode simulation", simModeOn:"Simulation activée",
+    simBanner:"Mode simulation : les cases vides comptent comme 0. Mets par exemple 15 au Test et laisse le reste vide pour voir ce que ça vaut dans la moyenne du semestre.",
+    contribInfo:"Le petit chiffre vert sous chaque note = ce qu'elle rapporte à la moyenne du semestre.",
+    contribTitle:"points ajoutés à la moyenne du semestre",
+    simResult:"🧪 Mode simulation activé : les notes manquantes sont comptées comme 0.",
+    // Thème
+    dark:"Mode sombre", light:"Mode clair",
+    // Relevé
+    exportTitle:"Relevé de notes", exportSub:"Télécharge un relevé propre de toutes tes moyennes.",
+    name:"Nom et prénom", namePh:"Nom et prénom (optionnel)",
+    pdf:"Télécharger PDF", img:"Télécharger image",
+    releveTitle:"RELEVÉ DE NOTES", school:"Académie Navale", year:"2ème année préparatoire",
+    date:"Date", mentionL:"Mention", releveFoot:"Document généré automatiquement — à titre indicatif uniquement.",
+    pdfTip:"Dans la fenêtre d'impression, choisis « Enregistrer au format PDF »."
+  },
+  ar:{
+    title:"حساب المعدل", subtitle:"السنة الثانية تحضيري — الأكاديمية البحرية",
+    s1:"السداسي 1", s2:"السداسي 2", result:"النتيجة", general:"المعدل العام",
+    test:"اختبار", tp:"تطبيقي", ds:"فرض", ex:"امتحان", avg:"المعدل", coef:"ضارب",
+    module:"الوحدة", subject:"المادة", semAvg:"معدل السداسي",
+    totalCoef:"مجموع الضوارب", complete:"مواد مكتملة", of:"من",
+    provisional:"معدل مؤقت (محسوب على المواد المكتملة فقط)",
+    needExam:"أدنى عدد في الامتحان للحصول على 10/20 :",
+    impossible:"لا يمكن الوصول إلى 10/20 في هذه المادة (حتى بـ 20 في الامتحان).",
+    already:"10/20 مضمونة حتى بـ 0 في الامتحان 👌",
+    reset:"امسح الكل", resetAll:"امسح الكل", print:"طباعة",
+    confirmReset:"مسح كل أعداد هذا السداسي؟",
+    confirmAll:"مسح كل الأعداد (السداسي 1 و 2)؟",
+    noData:"أدخل أعدادك في السداسي 1 والسداسي 2 باش تشوف النتيجة.",
+    m:["حسن جدا","حسن","قريب من الحسن","مقبول","غير كاف"],
+    detail:"التفاصيل حسب الوحدة", admis:"ناجح", ajourne:"راسب", decision:"القرار", toPass:"ينقصك",
+    points:"نقطة",
+    footer:"الأعداد تتسجّل أوتوماتيكيا على جهازك. • المعدل العام = (2 × س1 + 3 × س2) / 5",
+    // Simulation
+    simTitle:"محاكاة : قدّاش يلزمك في السداسي 2 ؟",
+    simSub:"محسوبة حسب معدلك في السداسي 1 :",
+    target:"الهدف", simOk:"مضمون ✅", simKo:"مستحيل ❌",
+    simCustom:"هدفك الشخصي :", simNeed:"يلزمك", simAtS2:"في السداسي 2",
+    simNoS1:"أدخل أعداد السداسي 1 أولا باش تشوف المحاكاة.",
+    simProv:"⚠️ السداسي 1 غير مكتمل : المحاكاة مؤقتة.",
+    s2Need:"باش تنجح، يلزمك على الأقل", s2NeedEnd:"كمعدل في السداسي 2.",
+    s2Ok:"النجاح مضمون حتى بـ 0 في السداسي 2 👌",
+    s2Ko:"حتى بـ 20 في السداسي 2، مستحيل توصل لـ 10 في المعدل العام.",
+    // Mode simulation par note
+    simMode:"وضع المحاكاة", simModeOn:"المحاكاة مفعّلة",
+    simBanner:"وضع المحاكاة : الخانات الفارغة تتحسب 0. مثلا حط 15 في الاختبار وخلّي الباقي فارغ باش تشوف قدّاش يسوى في معدل السداسي.",
+    contribInfo:"الرقم الأخضر الصغير تحت كل عدد = قدّاش يزيد في معدل السداسي.",
+    contribTitle:"نقاط تتزاد لمعدل السداسي",
+    simResult:"🧪 وضع المحاكاة مفعّل : الأعداد الناقصة تتحسب 0.",
+    // Thème
+    dark:"الوضع الليلي", light:"الوضع النهاري",
+    // Relevé
+    exportTitle:"كشف الأعداد", exportSub:"حمّل كشف منظم فيه معدلاتك الكل.",
+    name:"الاسم واللقب", namePh:"الاسم واللقب (اختياري)",
+    pdf:"تحميل PDF", img:"تحميل صورة",
+    releveTitle:"كشف الأعداد", school:"الأكاديمية البحرية", year:"السنة الثانية تحضيري",
+    date:"التاريخ", mentionL:"الملاحظة", releveFoot:"وثيقة مولّدة أوتوماتيكيا — للاستئناس فقط.",
+    pdfTip:"في نافذة الطباعة، اختار « Enregistrer au format PDF »."
+  }
+};
+
+/* ---------------- State & storage ---------------- */
+const KEY = "moyenne-navale-2prepa-v1";
+const PASS = 10;                   // Seuil de réussite : Admis si moyenne générale >= 10
+const SIM_TARGETS = [10, 12, 14, 16];  // Objectifs affichés dans la simulation
+let store = { lang:"fr", tab:"s1", notes:{}, theme:null, goal:"", name:"", simMode:false };
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s) store = Object.assign(store, s); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+load();
+
+const T = k => I18N[store.lang][k];
+const fmt = v => (v==null || isNaN(v)) ? "—" : (Math.round(v*100)/100).toFixed(2);
+const num = s => {
+  if(s==null) return null; s = String(s).trim().replace(",", ".");
+  if(s==="") return null;
+  const n = Number(s); return (isNaN(n) || n<0 || n>20) ? NaN : n;
+};
+const cls = v => v==null||isNaN(v) ? "" : v>=12 ? "g" : v>=10 ? "o" : "r";
+const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Moyenne nécessaire au S2 pour avoir "target" en moyenne générale */
+const needS2 = (s1, target) => (5*target - 2*s1) / 3;
+
+/* Semestre de chaque matière + total des coefficients par semestre */
+const SUBJ_SEM = {}, SEM_COEF = {};
+Object.keys(SEMESTERS).forEach(k=>{
+  SEM_COEF[k] = 0;
+  SEMESTERS[k].forEach(m=>m.subjects.forEach(s=>{ SUBJ_SEM[s.id] = k; SEM_COEF[k] += s.coef; }));
+});
+/* Poids d'une case dans la moyenne de la matière (ex: Test 1 sur 2 tests = 15% / 2) */
+function fieldWeight(sub, k){
+  const w = TYPES[sub.type];
+  if(k[0]==="t") return w.test / (sub.t||1);
+  if(k[0]==="d") return w.ds / (sub.d||1);
+  if(k==="tp") return w.tp || 0;
+  return w.ex;
+}
+/* Ce qu'une note rapporte à la moyenne du semestre */
+function contribution(sub, k, v){
+  return v * fieldWeight(sub, k) * sub.coef / SEM_COEF[SUBJ_SEM[sub.id]];
+}
+
+/* list of input fields for a subject */
+function fieldsOf(sub){
+  const f = [];
+  const nt = sub.t||1, nd = sub.d||1;
+  for(let i=1;i<=nt;i++) f.push({k:"t"+i, lbl: T("test")+(nt>1?" "+i:"")});
+  if(TYPES[sub.type].tp) f.push({k:"tp", lbl:T("tp")});
+  for(let i=1;i<=nd;i++) f.push({k:"d"+i, lbl: T("ds")+(nd>1?" "+i:"")});
+  f.push({k:"ex", lbl:T("ex"), exam:true});
+  return f;
+}
+
+/* compute subject: returns {avg, partial, need} */
+function calcSubject(sub){
+  const n = store.notes[sub.id] || {};
+  const w = TYPES[sub.type];
+  const nt = sub.t||1, nd = sub.d||1;
+  const vals = k => { const v = num(n[k]); return (store.simMode && (v==null || isNaN(v))) ? 0 : v; };
+  const avgOf = (pfx, cnt) => {
+    let s=0; for(let i=1;i<=cnt;i++){ const v = vals(pfx+i); if(v==null||isNaN(v)) return null; s+=v; } return s/cnt;
+  };
+  const test = avgOf("t", nt), ds = avgOf("d", nd);
+  const tp = w.tp ? vals("tp") : 0;
+  const ex = vals("ex");
+  const ccOk = test!=null && ds!=null && (!w.tp || (tp!=null && !isNaN(tp)));
+  let partial = null, avg = null, need = null;
+  if(ccOk){
+    partial = test*w.test + ds*w.ds + (w.tp ? tp*w.tp : 0);
+    need = (10 - partial) / w.ex;
+    if(ex!=null && !isNaN(ex)) avg = partial + ex*w.ex;
+  }
+  return { avg, partial, need };
+}
+
+function calcSemester(key){
+  let sum=0, coefs=0, done=0, total=0, totalCoef=0;
+  const modules = SEMESTERS[key].map(m=>{
+    let ms=0, mc=0, mdone=0;
+    m.subjects.forEach(s=>{
+      total++; totalCoef += s.coef;
+      const r = calcSubject(s);
+      if(r.avg!=null){ sum += r.avg*s.coef; coefs += s.coef; done++; ms += r.avg*s.coef; mc += s.coef; mdone++; }
+    });
+    return { m, avg: mc? ms/mc : null, complete: mdone===m.subjects.length };
+  });
+  return { avg: coefs? sum/coefs : null, done, total, totalCoef, complete: done===total, modules };
+}
+
+function calcAll(){
+  const r1 = calcSemester("s1"), r2 = calcSemester("s2");
+  const g = (r1.avg!=null && r2.avg!=null) ? (2*r1.avg + 3*r2.avg)/5 : null;
+  return { r1, r2, g };
+}
+
+function mention(v){
+  const m = T("m");
+  if(v==null) return "—";
+  return v>=16?m[0] : v>=14?m[1] : v>=12?m[2] : v>=10?m[3] : m[4];
+}
+
+/* ---------------- Render semester ---------------- */
+function renderSemester(key){
+  const sec = document.getElementById("sec-"+key);
+  const L = store.lang;
+  let h = `<div class="toolbar">
+      <button class="btn sim-toggle ${store.simMode?"on":""}" data-simmode>🧪 ${T("simMode")} <span class="sw"><i></i></span></button>
+      <button class="btn ghost" data-reset="${key}">↺ ${T("reset")}</button>
+    </div>`;
+  if(store.simMode) h += `<div class="banner show sim"><span class="ico">🧪</span><span>${T("simBanner")}</span></div>`;
+  h += `<div class="contrib-info">ⓘ ${T("contribInfo")}</div>`;
+  if(key==="s2") h += `<div class="banner" id="s2-banner"></div>`;
+  SEMESTERS[key].forEach((m, mi)=>{
+    h += `<div class="module"><div class="module-h"><h2>${m[L]}</h2><span class="mavg" id="mavg-${key}-${mi}"></span></div><div class="grid">`;
+    m.subjects.forEach(s=>{
+      h += `<div class="subj" id="card-${s.id}">
+        <div class="subj-top">
+          <div><div class="subj-name">${s[L]}</div></div>
+          <div class="avg" id="avg-${s.id}"><div class="v">—</div><div class="l">${T("avg")}</div></div>
+        </div>
+        <div class="fields">`;
+      fieldsOf(s).forEach(f=>{
+        const v = (store.notes[s.id]||{})[f.k] ?? "";
+        h += `<div class="f${f.exam?" exam":""}"><label for="${s.id}-${f.k}">${f.lbl}</label>
+          <input id="${s.id}-${f.k}" inputmode="decimal" autocomplete="off" placeholder="${store.simMode?"0":"/20"}" data-s="${s.id}" data-k="${f.k}" value="${esc(v)}">
+          <div class="contrib" id="c-${s.id}-${f.k}" title="${T("contribTitle")}"></div></div>`;
+      });
+      h += `</div><div class="hint" id="hint-${s.id}"></div></div>`;
+    });
+    h += `</div></div>`;
+  });
+  sec.innerHTML = h;
+}
+
+/* ---------------- Update computed values ---------------- */
+function updateSubject(s){
+  const r = calcSubject(s);
+  const box = document.getElementById("avg-"+s.id);
+  if(!box) return;
+  box.className = "avg " + cls(r.avg);
+  box.querySelector(".v").textContent = fmt(r.avg);
+  document.getElementById("card-"+s.id).classList.toggle("done", r.avg!=null);
+  const hint = document.getElementById("hint-"+s.id);
+  const n = store.notes[s.id]||{};
+  fieldsOf(s).forEach(f=>{
+    const el = document.getElementById(`c-${s.id}-${f.k}`);
+    if(!el) return;
+    const v = num(n[f.k]);
+    el.textContent = (v==null || isNaN(v)) ? "" : "+" + contribution(s, f.k, v).toFixed(2);
+  });
+  const exEmpty = num(n.ex)==null;
+  if(!store.simMode && r.partial!=null && exEmpty){
+    hint.className = "hint show";
+    if(r.need > 20){ hint.classList.add("no"); hint.textContent = T("impossible"); }
+    else if(r.need <= 0){ hint.classList.add("yes"); hint.textContent = T("already"); }
+    else hint.innerHTML = `${T("needExam")} <b>${fmt(Math.ceil(r.need*100)/100)}</b>`;
+  } else hint.className = "hint";
+}
+
+/* Bandeau en haut du S2 : moyenne S2 nécessaire pour être admis */
+function updateS2Banner(r1){
+  const b = document.getElementById("s2-banner");
+  if(!b) return;
+  if(r1.avg==null){ b.className = "banner"; return; }
+  const need = needS2(r1.avg, PASS);
+  if(need <= 0){ b.className = "banner show yes"; b.innerHTML = `<span class="ico">🎉</span><span>${T("s2Ok")}</span>`; }
+  else if(need > 20){ b.className = "banner show no"; b.innerHTML = `<span class="ico">⚠️</span><span>${T("s2Ko")}</span>`; }
+  else { b.className = "banner show info"; b.innerHTML = `<span class="ico">🎯</span><span>${T("s2Need")} <b>${fmt(Math.ceil(need*100)/100)}</b> ${T("s2NeedEnd")}</span>`; }
+}
+
+function updateAll(){
+  const { r1, r2, g } = calcAll();
+  ["s1","s2"].forEach(k=>{
+    const r = k==="s1"?r1:r2;
+    r.modules.forEach((mm,i)=>{
+      const el = document.getElementById(`mavg-${k}-${i}`);
+      if(el) el.innerHTML = mm.avg!=null ? `${T("avg")} : <b dir="ltr">${fmt(mm.avg)}</b>` : "";
+    });
+    SEMESTERS[k].forEach(m=>m.subjects.forEach(updateSubject));
+  });
+  updateS2Banner(r1);
+  const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent = fmt(v); };
+  set("d-s1", r1.avg); set("d-s2", r2.avg); set("d-g", g);
+  const st = document.getElementById("d-status");
+  if(st){ st.textContent = g==null ? "" : (g>=PASS ? "✅ "+T("admis") : "❌ "+T("ajourne")); st.className = "st " + (g==null?"":g>=PASS?"pass":"fail"); }
+  set("tab-s1", r1.avg); set("tab-s2", r2.avg); set("tab-res", g);
+  renderResult(r1, r2, g);
+}
+
+/* ---------------- Simulation ---------------- */
+function simItemHTML(s1, target){
+  const need = needS2(s1, target);
+  let c, txt;
+  if(need <= 0){ c = "ok"; txt = `<div class="nd small">${T("simOk")}</div>`; }
+  else if(need > 20){ c = "ko"; txt = `<div class="nd small">${T("simKo")}</div>`; }
+  else { c = "mid"; txt = `<div class="nd">${fmt(Math.ceil(need*100)/100)}</div>`; }
+  return `<div class="sim-item ${c}"><div class="tg">${T("target")} <b>${target}</b></div>${txt}</div>`;
+}
+function simCustomOut(s1){
+  const t = num(store.goal);
+  if(t==null || isNaN(t) || s1==null) return "";
+  const need = needS2(s1, t);
+  if(need <= 0) return `<span style="color:var(--ok)">${T("simOk")}</span>`;
+  if(need > 20) return `<span style="color:var(--bad)">${T("simKo")}</span>`;
+  return `${T("simNeed")} <b>${fmt(Math.ceil(need*100)/100)}</b> ${T("simAtS2")}`;
+}
+function simHTML(r1){
+  if(r1.avg==null) return `<div class="card sim"><div class="card-title">🔮 ${T("simTitle")}</div><div class="card-sub" style="margin:0">${T("simNoS1")}</div></div>`;
+  return `<div class="card sim">
+    <div class="card-title">🔮 ${T("simTitle")}</div>
+    <div class="card-sub">${T("simSub")} <b>${fmt(r1.avg)}</b></div>
+    <div class="sim-grid">${SIM_TARGETS.map(t=>simItemHTML(r1.avg, t)).join("")}</div>
+    <div class="sim-custom">
+      <span>${T("simCustom")}</span>
+      <input id="goal-input" inputmode="decimal" placeholder="15" value="${esc(store.goal)}">
+      <span class="out" id="goal-out">${simCustomOut(r1.avg)}</span>
+    </div>
+    ${!r1.complete ? `<div class="sim-warn">${T("simProv")}</div>` : ""}
+  </div>`;
+}
+
+/* ---------------- Result tab ---------------- */
+function renderResult(r1, r2, g){
+  const sec = document.getElementById("sec-res");
+  const L = store.lang;
+  const pct = g==null ? 0 : Math.max(0, Math.min(1, g/20));
+  const C = 2*Math.PI*62;
+  const prov = !(r1.complete && r2.complete);
+  const empty = r1.avg==null && r2.avg==null;
+  let h = "";
+  if(empty){
+    h += `<div class="card" style="text-align:center;padding:28px;color:var(--muted)">⚓<br><br>${T("noData")}</div>`;
+  }
+  h += `<div class="res-hero" ${empty ? 'style="display:none"':''}>
+    <div class="ring">
+      <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="62" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/>
+      <circle cx="70" cy="70" r="62" stroke="${g==null?'#fff':g>=PASS?'#f4d58d':'#ff8a8a'}" stroke-width="12" fill="none" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .6s"/></svg>
+      <div class="center"><div><div class="big">${fmt(g)}</div><div class="sm">/ 20</div></div></div>
+    </div>
+    <div class="res-info">
+      <h3>${T("general")}</h3>
+      ${g!=null ? `<div class="decision ${g>=PASS?'pass':'fail'}">${g>=PASS?'✅ '+T("admis"):'❌ '+T("ajourne")}</div>` : ""}
+      <div class="mention">${mention(g)}</div><br>
+      ${g!=null && g<PASS ? `<div class="prov">${T("toPass")} <b dir="ltr">${fmt(PASS-g)}</b> ${T("points")}</div>` : ""}
+      <span class="formula" dir="ltr">(2 × ${fmt(r1.avg)} + 3 × ${fmt(r2.avg)}) / 5 = ${fmt(g)}</span>
+      ${store.simMode ? `<div class="prov">${T("simResult")}</div>` : (prov && g!=null ? `<div class="prov">⚠️ ${T("provisional")}</div>` : "")}
+    </div>
+  </div>
+  <div class="sem-cards">
+    ${[["s1",r1],["s2",r2]].map(([k,r])=>`
+      <div class="card sem-card"><div class="t">${T(k)}</div>
+        <div class="v" style="color:${r.avg==null?'var(--muted)':r.avg>=10?'var(--ok)':'var(--bad)'}">${fmt(r.avg)}</div>
+        <div class="s">${r.done} ${T("of")} ${r.total} ${T("complete")}</div>
+        <div class="bar"><i style="width:${r.done/r.total*100}%"></i></div>
+      </div>`).join("")}
+  </div>
+  ${simHTML(r1)}
+  <div class="card export">
+    <div class="card-title">📄 ${T("exportTitle")}</div>
+    <div class="card-sub">${T("exportSub")}</div>
+    <div class="row">
+      <input id="name-input" placeholder="${T("namePh")}" value="${esc(store.name)}" autocomplete="name">
+      <button class="btn prim" data-export="pdf">📄 ${T("pdf")}</button>
+      <button class="btn gold" data-export="img">🖼 ${T("img")}</button>
+    </div>
+  </div>`;
+  [["s1",r1],["s2",r2]].forEach(([k,r])=>{
+    h += `<div class="tbl-title">${T("detail")} — ${T(k)}</div>
+    <table><thead><tr><th>${T("subject")}</th><th class="n">${T("avg")}</th></tr></thead><tbody>`;
+    r.modules.forEach(mm=>{
+      h += `<tr class="modrow"><td><b>${mm.m[L]}</b></td><td class="n">${fmt(mm.avg)}</td></tr>`;
+      mm.m.subjects.forEach(s=>{
+        const a = calcSubject(s).avg;
+        h += `<tr><td style="padding-inline-start:26px;color:var(--muted)">${s[L]}</td>
+          <td class="n" style="color:${a==null?'var(--muted)':a>=10?'var(--ok)':'var(--bad)'}">${fmt(a)}</td></tr>`;
+      });
+    });
+    h += `</tbody></table>`;
+  });
+  h += `<div class="toolbar" style="margin-top:16px">
+    <button class="btn ghost" data-reset="all">🗑 ${T("resetAll")}</button></div>`;
+  sec.innerHTML = h;
+}
+
+/* ---------------- Relevé de notes : version PDF (impression) ---------------- */
+function today(){
+  return new Date().toLocaleDateString(store.lang==="ar" ? "ar-TN" : "fr-FR", { day:"2-digit", month:"2-digit", year:"numeric" });
+}
+function renderReleveHTML(){
+  const { r1, r2, g } = calcAll();
+  const L = store.lang;
+  let h = `<div class="r-head">
+      <div class="school">⚓ ${T("school")}</div>
+      <div class="yr">${T("year")}</div>
+      <div class="tt">${T("releveTitle")}</div>
+    </div>
+    <div class="r-meta"><span><b>${T("name")} :</b> ${esc(store.name) || "—"}</span><span><b>${T("date")} :</b> ${today()}</span></div>`;
+  [["s1",r1],["s2",r2]].forEach(([k,r])=>{
+    h += `<h4>${T(k)}</h4><table><thead><tr><th>${T("subject")}</th><th class="n">${T("avg")}</th></tr></thead><tbody>`;
+    r.modules.forEach(mm=>{
+      h += `<tr class="modrow"><td>${mm.m[L]}</td><td class="n">${fmt(mm.avg)}</td></tr>`;
+      mm.m.subjects.forEach(s=>{ h += `<tr><td class="sub">${s[L]}</td><td class="n">${fmt(calcSubject(s).avg)}</td></tr>`; });
+    });
+    h += `<tr class="semrow"><td>${T("semAvg")}</td><td class="n">${fmt(r.avg)}</td></tr></tbody></table>`;
+  });
+  h += `<div class="r-final">
+      <div><div>${T("general")}</div><div class="big">${fmt(g)} / 20</div><div dir="ltr" style="font-size:9pt;color:#6b7a90">(2 × ${fmt(r1.avg)} + 3 × ${fmt(r2.avg)}) / 5</div></div>
+      <div style="text-align:end"><div>${T("mentionL")} : <b>${mention(g)}</b></div>
+        ${g!=null ? `<div class="dec ${g>=PASS?'pass':'fail'}">${T("decision")} : ${g>=PASS?T("admis"):T("ajourne")}</div>` : ""}</div>
+    </div>
+    <div class="r-foot">${T("releveFoot")}</div>`;
+  document.getElementById("releve").innerHTML = h;
+}
+function exportPDF(){
+  renderReleveHTML();
+  setTimeout(()=> window.print(), 50);
+}
+window.addEventListener("beforeprint", renderReleveHTML);
+
+/* ---------------- Relevé de notes : version image (PNG) ---------------- */
+function exportImage(){
+  const { r1, r2, g } = calcAll();
+  const L = store.lang, rtl = L==="ar";
+  const W = 900, P = 40, SC = 2;
+  const FONT = rtl ? '"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif' : '"Segoe UI",Roboto,Tahoma,sans-serif';
+
+  // Construire la liste des lignes
+  const rows = [];
+  [["s1",r1],["s2",r2]].forEach(([k,r])=>{
+    rows.push({ t:"sem", label:T(k) });
+    rows.push({ t:"th" });
+    r.modules.forEach(mm=>{
+      rows.push({ t:"mod", label:mm.m[L], v:mm.avg });
+      mm.m.subjects.forEach(s=> rows.push({ t:"sub", label:s[L], v:calcSubject(s).avg }));
+    });
+    rows.push({ t:"semavg", label:T("semAvg"), v:r.avg });
+  });
+  const HH = { sem:48, th:30, mod:32, sub:28, semavg:46 };
+  const headH = 130, metaH = 56, finalH = 140, footH = 50;
+  const H = headH + metaH + rows.reduce((a,r)=>a+HH[r.t],0) + finalH + footH + 20;
+
+  const cv = document.createElement("canvas");
+  cv.width = W*SC; cv.height = H*SC;
+  const c = cv.getContext("2d");
+  c.scale(SC, SC);
+  c.direction = rtl ? "rtl" : "ltr";
+  c.textBaseline = "middle";
+  const xS = rtl ? W-P : P, xE = rtl ? P : W-P;
+  const alS = rtl ? "right" : "left", alE = rtl ? "left" : "right";
+  const txt = (s, x, y, font, color, align)=>{ c.font = font; c.fillStyle = color; c.textAlign = align; c.fillText(s, x, y); };
+  const LTR = s => "\u200E" + s + "\u200E";   // force l'ordre gauche→droite (chiffres en arabe)
+  const colorOf = v => v==null ? "#9aa6b8" : v>=10 ? "#1f9d6b" : "#d64545";
+
+  // Fond
+  c.fillStyle = "#ffffff"; c.fillRect(0,0,W,H);
+  // En-tête
+  const grd = c.createLinearGradient(0,0,W,headH);
+  grd.addColorStop(0,"#0b1f3a"); grd.addColorStop(1,"#1d5fa8");
+  c.fillStyle = grd; c.fillRect(0,0,W,headH);
+  c.fillStyle = "#e0b04a"; c.fillRect(0,headH-5,W,5);
+  txt("⚓ " + T("school"), xS, 40, `800 26px ${FONT}`, "#ffffff", alS);
+  txt(T("year"), xS, 72, `500 16px ${FONT}`, "rgba(255,255,255,.85)", alS);
+  txt(T("releveTitle"), xS, 102, `800 20px ${FONT}`, "#f4d58d", alS);
+
+  // Nom + date
+  let y = headH + metaH/2 + 2;
+  txt(`${T("name")} : ${store.name || "—"}`, xS, y, `600 15px ${FONT}`, "#14213d", alS);
+  txt(`${T("date")} : ${LTR(today())}`, xE, y, `500 14px ${FONT}`, "#6b7a90", alE);
+  y = headH + metaH;
+
+  // Lignes
+  rows.forEach(r=>{
+    const h = HH[r.t], cy = y + h/2;
+    if(r.t==="sem"){
+      txt(r.label, xS, cy+6, `800 19px ${FONT}`, "#13325c", alS);
+    } else if(r.t==="th"){
+      c.fillStyle = "#eef3f9"; c.fillRect(P, y, W-2*P, h);
+      txt(T("subject").toUpperCase(), xS + (rtl?-10:10), cy, `700 12px ${FONT}`, "#6b7a90", alS);
+      txt(T("avg").toUpperCase(), xE + (rtl?10:-10), cy, `700 12px ${FONT}`, "#6b7a90", alE);
+    } else if(r.t==="mod"){
+      c.fillStyle = "#f4f7fc"; c.fillRect(P, y, W-2*P, h);
+      txt(r.label, xS + (rtl?-10:10), cy, `700 15px ${FONT}`, "#14213d", alS);
+      txt(fmt(r.v), xE + (rtl?10:-10), cy, `800 15px ${FONT}`, "#14213d", alE);
+    } else if(r.t==="sub"){
+      txt(r.label, xS + (rtl?-30:30), cy, `500 14px ${FONT}`, "#4a5568", alS);
+      txt(fmt(r.v), xE + (rtl?10:-10), cy, `700 14px ${FONT}`, colorOf(r.v), alE);
+    } else if(r.t==="semavg"){
+      c.fillStyle = "#13325c"; c.fillRect(P, y+4, W-2*P, 2);
+      txt(r.label, xS + (rtl?-10:10), cy+4, `800 16px ${FONT}`, "#13325c", alS);
+      txt(fmt(r.v), xE + (rtl?10:-10), cy+4, `900 18px ${FONT}`, colorOf(r.v), alE);
+    }
+    if(r.t==="mod" || r.t==="sub"){ c.fillStyle = "#e6ecf4"; c.fillRect(P, y+h-1, W-2*P, 1); }
+    y += h;
+  });
+
+  // Bloc final
+  y += 14;
+  const bx = P, bw = W-2*P, bh = finalH-24;
+  c.fillStyle = "#0b1f3a";
+  if(c.roundRect){ c.beginPath(); c.roundRect(bx, y, bw, bh, 14); c.fill(); } else c.fillRect(bx, y, bw, bh);
+  txt(T("general"), xS + (rtl?-20:20), y+28, `600 15px ${FONT}`, "rgba(255,255,255,.8)", alS);
+  txt(LTR(`${fmt(g)} / 20`), xS + (rtl?-20:20), y+66, `900 36px ${FONT}`, "#f4d58d", alS);
+  txt(LTR(`(2 × ${fmt(r1.avg)} + 3 × ${fmt(r2.avg)}) / 5`), xS + (rtl?-20:20), y+bh-18, `500 12px ${FONT}`, "rgba(255,255,255,.65)", alS);
+  txt(`${T("mentionL")} : ${mention(g)}`, xE + (rtl?20:-20), y+36, `700 16px ${FONT}`, "#ffffff", alE);
+  if(g!=null){
+    txt(g>=PASS ? "✅ "+T("admis") : "❌ "+T("ajourne"), xE + (rtl?20:-20), y+72, `900 22px ${FONT}`, g>=PASS ? "#7fe0b4" : "#ff9b9b", alE);
+  }
+  y += bh;
+
+  // Pied
+  txt(T("releveFoot"), W/2, y + footH/2 + 8, `500 12px ${FONT}`, "#9aa6b8", "center");
+
+  // Téléchargement
+  const fileName = "releve-notes" + (store.name ? "-" + store.name.trim().replace(/\s+/g,"-") : "") + ".png";
+  cv.toBlob(b=>{
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 3000);
+  }, "image/png");
+}
+
+/* ---------------- Thème (clair / sombre) ---------------- */
+function applyTheme(){
+  let dark = store.theme;
+  if(dark==null){ try{ dark = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }catch(e){ dark = "light"; } }
+  const isDark = dark==="dark";
+  document.body.classList.toggle("dark", isDark);
+  const b = document.getElementById("theme-btn");
+  b.textContent = isDark ? "☀️" : "🌙";
+  b.title = isDark ? T("light") : T("dark");
+  b.setAttribute("aria-label", b.title);
+}
+
+/* ---------------- Language / tabs ---------------- */
+function applyLang(){
+  const L = store.lang;
+  document.documentElement.lang = L;
+  document.documentElement.dir = L==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(e=> e.textContent = T(e.dataset.i));
+  document.querySelectorAll("[data-lang]").forEach(b=> b.classList.toggle("on", b.dataset.lang===L));
+  document.title = T("title") + " — " + T("subtitle");
+  document.body.classList.toggle("simmode", !!store.simMode);
+  renderSemester("s1"); renderSemester("s2");
+  updateAll();
+  applyTheme();
+}
+function applyTab(){
+  document.querySelectorAll("[data-tab]").forEach(b=> b.classList.toggle("on", b.dataset.tab===store.tab));
+  document.querySelectorAll(".section").forEach(s=> s.classList.toggle("on", s.id==="sec-"+store.tab));
+}
+
+/* ---------------- Events ---------------- */
+document.addEventListener("click", e=>{
+  const lb = e.target.closest("[data-lang]");
+  if(lb){ store.lang = lb.dataset.lang; save(); applyLang(); return; }
+  const tb = e.target.closest("[data-tab]");
+  if(tb){ store.tab = tb.dataset.tab; save(); applyTab(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  if(e.target.closest("#theme-btn")){
+    store.theme = document.body.classList.contains("dark") ? "light" : "dark";
+    save(); applyTheme(); return;
+  }
+  if(e.target.closest("[data-simmode]")){
+    store.simMode = !store.simMode; save(); applyLang(); return;
+  }
+  const ex = e.target.closest("[data-export]");
+  if(ex){ ex.dataset.export==="pdf" ? exportPDF() : exportImage(); return; }
+  const rb = e.target.closest("[data-reset]");
+  if(rb){
+    const k = rb.dataset.reset;
+    if(!confirm(k==="all" ? T("confirmAll") : T("confirmReset"))) return;
+    if(k==="all") store.notes = {};
+    else SEMESTERS[k].forEach(m=>m.subjects.forEach(s=> delete store.notes[s.id]));
+    save(); applyLang();
+  }
+});
+document.addEventListener("input", e=>{
+  const inp = e.target;
+  // Objectif personnel (simulation) : mise à jour sans tout redessiner
+  if(inp.id==="goal-input"){
+    store.goal = inp.value; save();
+    const v = num(inp.value);
+    inp.style.borderColor = (v!==null && isNaN(v)) ? "var(--bad)" : "";
+    const out = document.getElementById("goal-out");
+    if(out) out.innerHTML = simCustomOut(calcSemester("s1").avg);
+    return;
+  }
+  // Nom pour le relevé
+  if(inp.id==="name-input"){ store.name = inp.value; save(); return; }
+  // Notes
+  if(!inp.dataset || !inp.dataset.s) return;
+  const v = num(inp.value);
+  inp.classList.toggle("bad", v!==null && isNaN(v));
+  (store.notes[inp.dataset.s] ||= {})[inp.dataset.k] = inp.value;
+  save(); updateAll();
+});
+/* Enter => next field */
+document.addEventListener("keydown", e=>{
+  if(e.key==="Enter" && e.target.dataset && e.target.dataset.s){
+    e.preventDefault();
+    const all = [...document.querySelectorAll(".section.on input[data-s]")];
+    const i = all.indexOf(e.target); if(all[i+1]) all[i+1].focus();
+  }
+});
+
+applyLang(); applyTab();

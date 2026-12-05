@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>Calcul Moyenne — 2ème Prépa Académie Navale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e0b04a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><line x1="12" y1="7.5" x2="12" y2="21"/><line x1="8" y1="11" x2="16" y2="11"/><path d="M4 14c0 4 3.6 7 8 7s8-3 8-7"/><path d="M4 14l-1.5 1.5M4 14l1.8 1"/><path d="M20 14l1.5 1.5M20 14l-1.8 1"/></svg>
+    </div>
+    <div class="titles">
+      <h1 data-i="title"></h1>
+      <p data-i="subtitle"></p>
+    </div>
+    <div class="hdr-actions">
+      <button class="theme-btn" id="theme-btn" aria-label="Mode sombre">🌙</button>
+      <div class="lang" role="group" aria-label="Langue">
+        <button data-lang="fr">FR</button>
+        <button data-lang="ar">ع</button>
+      </div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="rgba(255,255,255,.08)" d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"/>
+    <path class="wave-bg" d="M0,55 C260,85 520,25 760,50 C1000,75 1220,35 1440,55 L1440,80 L0,80 Z"/>
+  </svg>
+</header>
+
+<nav class="tabs">
+  <div class="tabbar">
+    <button data-tab="s1"><span data-i="s1"></span><small id="tab-s1">—</small></button>
+    <button data-tab="s2"><span data-i="s2"></span><small id="tab-s2">—</small></button>
+    <button data-tab="res"><span data-i="result"></span><small id="tab-res">—</small></button>
+  </div>
+</nav>
+
+<main>
+  <section class="section" id="sec-s1"></section>
+  <section class="section" id="sec-s2"></section>
+  <section class="section" id="sec-res"></section>
+  <footer data-i="footer"></footer>
+</main>
+
+<div class="dock">
+  <div class="wrap">
+    <div class="it"><div class="l" data-i="s1"></div><div class="v" id="d-s1">—</div></div>
+    <div class="it"><div class="l" data-i="s2"></div><div class="v" id="d-s2">—</div></div>
+    <div class="it main"><div class="l" data-i="general"></div><div class="v" id="d-g">—</div><div class="st" id="d-status"></div></div>
+  </div>
+</div>
+
+<!-- Relevé de notes : caché à l'écran, utilisé pour le PDF (impression) -->
+<div id="releve"></div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
