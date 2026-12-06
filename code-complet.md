@@ -1,6 +1,7 @@
 # Code complet — Site Moyenne 2ème Prépa Académie Navale
 
 Copie chaque bloc dans le fichier du même nom (Ctrl+A puis Ctrl+V puis Ctrl+S).
+Les icônes (dossier `icons/`) sont des images : prends-les depuis le zip.
 
 ## 1. `index.html`
 
@@ -12,6 +13,13 @@ Copie chaque bloc dans le fichier du même nom (Ctrl+A puis Ctrl+V puis Ctrl+S).
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
 <title>Calcul Moyenne — 2ème Prépa Académie Navale</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moyenne Navale">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -66,6 +74,7 @@ Copie chaque bloc dans le fichier du même nom (Ctrl+A puis Ctrl+V puis Ctrl+S).
 <div id="releve"></div>
 
 <script src="data.js"></script>
+<script src="messages.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
@@ -270,6 +279,33 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin:26px 0 10px}
 .contrib{font-size:.7rem;font-weight:800;color:var(--ok);text-align:center;margin-top:3px;min-height:1em;direction:ltr}
 body.simmode .f input:placeholder-shown{border-style:dashed}
 
+
+/* ---------- Célébration & fenêtres ---------- */
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
+.modal-overlay{position:fixed;inset:0;z-index:150;background:rgba(5,12,25,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;animation:ovIn .25s ease}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);color:var(--text);border-radius:22px;padding:26px 22px 20px;width:min(380px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid var(--line);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal.celebrate{background:linear-gradient(160deg,var(--navy),var(--sea));color:#fff;border:2px solid var(--gold)}
+.modal.celebrate.big{box-shadow:0 0 0 6px rgba(224,176,74,.25),0 20px 60px rgba(0,0,0,.4)}
+.cel-emoji{font-size:3.4rem;line-height:1;animation:bounce 1s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-8px) rotate(6deg)}}
+.cel-title{font-size:1.5rem;font-weight:900;margin:10px 0 6px}
+.modal.celebrate .cel-title{color:var(--gold2)}
+.cel-title.custom{font-size:1.3rem;line-height:1.35;word-break:break-word}
+.cel-text{font-size:.95rem;opacity:.9;margin-bottom:14px;line-height:1.5}
+.cel-avg{display:flex;flex-direction:column;gap:2px;margin-bottom:16px;font-size:.85rem;opacity:.95}
+.cel-avg b{font-size:2rem;font-weight:900;color:#fff}
+.cel-close{width:100%;justify-content:center;padding:12px;font-size:1rem}
+.modal.welcome input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:1rem;text-align:center;color:var(--text);background:var(--input);outline:none;margin-bottom:14px}
+.modal.welcome input:focus{border-color:var(--sea)}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn{flex:1;justify-content:center;padding:11px}
+.btn.ghost-n{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+.btn.replay{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);margin:4px 0 6px}
+.btn.replay:hover{background:rgba(255,255,255,.24)}
+@media (max-width:520px){.btn.replay{margin:4px auto 6px}}
+
 /* ---------- Relevé (caché à l'écran, visible à l'impression) ---------- */
 #releve{display:none}
 
@@ -397,7 +433,33 @@ const SEMESTERS = {
 };
 ```
 
-## 4. `script.js`
+## 4. `messages.js`
+
+```js
+/* =========================================
+   messages.js — Messages personnalisés quand un étudiant réussit 🎉
+   👉 Pour ajouter quelqu'un : copie une ligne et change le nom et le message.
+      Format :  { name:"prénom nom", msg:"le message" },
+   👉 Les noms qui ne sont pas dans la liste ont le message normal ("Bravo ... !").
+   ⚠️ Ce fichier est public sur GitHub : n'écris rien de privé.
+   ========================================= */
+const CUSTOM_MESSAGES = [
+  { name:"moemen trabelsi", msg:"Mabrouk naje7 ya Greda ! 🔥" },
+  { name:"mohamed aziz zambaa", msg:"Mabrouk naje7 ya trend 💪" },
+  { name:"ahmed achour ben abdelatif", msg:"Mabrouk naje7 ya brillll 🔥" },
+  { name:"bachir belkhiria", msg:"Mabrouk naje7 ya bichaaaa 407 🔥" },
+  { name:"med ali noomen", msg:"Mabrouk naje7 ya namla w yzi bla taktik 🔥" },
+  { name:"houssem hadded", msg:"Mabrouk naje7 ya fst9i ( no Risk no story ) 🔥" },
+  { name:"anas kchrid", msg:"Mabrouk naje7 haka slktha b zok 🔥" },
+  { name:"baha cherfi", msg:"Mabrouk naje7 ya chrouf 🔥" },
+  { name:"med amin khaled", msg:"Mabrouk naje7 ya conar 🔥" },
+  { name:"akrem ayouni", msg:"Mabrouk naje7 ya ayouni 🔥" },
+  { name:"wael jadlawi", msg:"Mabrouk naje7 ya jabjoub (rak skrtha il 9rya yzi brk) 🔥" },
+  { name:"rouayed karkni", msg:"Mabrouk naje7 ya Gabsi ( fr7ti , ch5ti , tfrhti ) 🔥" }
+];
+```
+
+## 5. `script.js`
 
 ```js
 /* =========================================
@@ -439,6 +501,12 @@ const I18N = {
     contribInfo:"Le petit chiffre vert sous chaque note = ce qu'elle rapporte à la moyenne du semestre.",
     contribTitle:"points ajoutés à la moyenne du semestre",
     simResult:"🧪 Mode simulation activé : les notes manquantes sont comptées comme 0.",
+    // Célébration
+    welcomeTitle:"Bienvenue", welcomeText:"Écris ton prénom et ton nom. Une surprise t'attend quand tu réussis 🎉 (il s'affichera aussi sur ton relevé de notes).",
+    welcomePh:"Prénom et nom", welcomeOk:"C'est parti 🚀", welcomeSkip:"Plus tard",
+    bravo:"Bravo", celebS1:"Tu as validé le Semestre 1 !", celebS2:"Tu as validé le Semestre 2 !",
+    celebG:"Tu es ADMIS ! Félicitations pour ton année 🏆", withAvg:"avec une moyenne de",
+    celebClose:"Merci 😍", replay:"Revoir la fête",
     // Thème
     dark:"Mode sombre", light:"Mode clair",
     // Relevé
@@ -483,6 +551,12 @@ const I18N = {
     contribInfo:"الرقم الأخضر الصغير تحت كل عدد = قدّاش يزيد في معدل السداسي.",
     contribTitle:"نقاط تتزاد لمعدل السداسي",
     simResult:"🧪 وضع المحاكاة مفعّل : الأعداد الناقصة تتحسب 0.",
+    // Célébration
+    welcomeTitle:"مرحبا بيك", welcomeText:"اكتب اسمك ولقبك (بالحروف اللاتينية). فما مفاجأة تستناك كي تنجح 🎉 (ويظهر زادة في كشف الأعداد).",
+    welcomePh:"Prénom Nom", welcomeOk:"يلا نبداو 🚀", welcomeSkip:"من بعد",
+    bravo:"مبروك", celebS1:"نجحت في السداسي 1 !", celebS2:"نجحت في السداسي 2 !",
+    celebG:"ناجح ! مبروك عليك العام 🏆", withAvg:"بمعدل",
+    celebClose:"شكرا 😍", replay:"عاود الاحتفال",
     // Thème
     dark:"الوضع الليلي", light:"الوضع النهاري",
     // Relevé
@@ -499,7 +573,7 @@ const I18N = {
 const KEY = "moyenne-navale-2prepa-v1";
 const PASS = 10;                   // Seuil de réussite : Admis si moyenne générale >= 10
 const SIM_TARGETS = [10, 12, 14, 16];  // Objectifs affichés dans la simulation
-let store = { lang:"fr", tab:"s1", notes:{}, theme:null, goal:"", name:"", simMode:false };
+let store = { lang:"fr", tab:"s1", notes:{}, theme:null, goal:"", name:"", simMode:false, welcomed:false, cel:{} };
 function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s) store = Object.assign(store, s); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
 load();
@@ -680,6 +754,7 @@ function updateAll(){
   if(st){ st.textContent = g==null ? "" : (g>=PASS ? "✅ "+T("admis") : "❌ "+T("ajourne")); st.className = "st " + (g==null?"":g>=PASS?"pass":"fail"); }
   set("tab-s1", r1.avg); set("tab-s2", r2.avg); set("tab-res", g);
   renderResult(r1, r2, g);
+  checkCelebrations(r1, r2, g);
 }
 
 /* ---------------- Simulation ---------------- */
@@ -736,6 +811,7 @@ function renderResult(r1, r2, g){
     <div class="res-info">
       <h3>${T("general")}</h3>
       ${g!=null ? `<div class="decision ${g>=PASS?'pass':'fail'}">${g>=PASS?'✅ '+T("admis"):'❌ '+T("ajourne")}</div>` : ""}
+      ${bestLevel(r1, r2, g) ? `<button class="btn replay" data-replay>🎉 ${T("replay")}</button>` : ""}
       <div class="mention">${mention(g)}</div><br>
       ${g!=null && g<PASS ? `<div class="prov">${T("toPass")} <b dir="ltr">${fmt(PASS-g)}</b> ${T("points")}</div>` : ""}
       <span class="formula" dir="ltr">(2 × ${fmt(r1.avg)} + 3 × ${fmt(r2.avg)}) / 5 = ${fmt(g)}</span>
@@ -916,6 +992,167 @@ function exportImage(){
   }, "image/png");
 }
 
+/* ---------------- Messages personnalisés (messages.js) ---------------- */
+/* Variantes d'écriture d'un même prénom */
+const NAME_ALIASES = {
+  med:"mohamed", mohammed:"mohamed", mouhamed:"mohamed", muhammad:"mohamed", mhamed:"mohamed", mohamad:"mohamed", mohammad:"mohamed",
+  amine:"amin", ameen:"amin", moamen:"moemen", mouemen:"moemen", mo2men:"moemen", momen:"moemen",
+  bahaa:"baha", baha2:"baha", akram:"akrem", wa2el:"wael", houssam:"houssem", hossem:"houssem", bechir:"bachir", bashir:"bachir",
+  achref:"achraf", ahmad:"ahmed", abdellatif:"abdelatif", haddad:"hadded", noomane:"noomen", nooman:"noomen"
+};
+/* Nettoie un nom : minuscules, sans accents, sans ponctuation, variantes unifiées */
+function nameTokens(str){
+  return String(str||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\u0600-\u06ff\s]/g," ").split(/\s+/).filter(Boolean)
+    .map(t => NAME_ALIASES[t] || t);
+}
+/* Distance entre deux mots (pour accepter une petite faute de frappe) */
+function lev(a, b){
+  const d = Array.from({length:a.length+1}, (_,i)=>[i]);
+  for(let j=1;j<=b.length;j++) d[0][j] = j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length];
+}
+/* Forme "phonétique" : ou/w → u, lettres doublées → simple (jadlaoui = jadlawi, hadded = haded) */
+const phon = w => w.replace(/ou/g,"u").replace(/w/g,"u").replace(/ee/g,"i").replace(/(.)\1+/g,"$1");
+const sameWord = (a, b) => a===b || phon(a)===phon(b) || (a.length>=5 && b.length>=5 && lev(phon(a),phon(b))<=1);
+/* Cherche le message de l'étudiant : tous les mots tapés doivent être dans UN SEUL nom de la liste */
+function findCustomMessage(name){
+  if(typeof CUSTOM_MESSAGES==="undefined") return null;
+  const typed = nameTokens(name);
+  if(!typed.length) return null;
+  const found = CUSTOM_MESSAGES.filter(e=>{
+    const tk = nameTokens(e.name);
+    return typed.every(t => tk.some(x => sameWord(t, x)));
+  });
+  return found.length===1 ? found[0].msg : null;   // 0 ou plusieurs résultats => message normal
+}
+
+/* ---------------- Célébration quand on réussit 🎉 ---------------- */
+let celebrateArmed = false;   // true seulement quand l'utilisateur vient de taper une note
+
+/* Un semestre compte comme "réussi" s'il est ≥ 10 ET complet (ou en mode simulation) */
+function passedLevels(r1, r2, g){
+  const ok = r => r.avg!=null && r.avg>=PASS && (r.complete || store.simMode);
+  return {
+    s1: ok(r1),
+    s2: ok(r2),
+    g: g!=null && g>=PASS && ((r1.complete && r2.complete) || store.simMode)
+  };
+}
+function bestLevel(r1, r2, g){
+  const p = passedLevels(r1, r2, g);
+  return p.g ? "g" : p.s2 ? "s2" : p.s1 ? "s1" : null;
+}
+function checkCelebrations(r1, r2, g){
+  const p = passedLevels(r1, r2, g);
+  store.cel = store.cel || {};
+  let show = null;
+  ["s1","s2","g"].forEach(k=>{
+    if(p[k] && !store.cel[k] && celebrateArmed) show = k;   // le plus important gagne (g > s2 > s1)
+    store.cel[k] = p[k];                                     // retombe à false si la moyenne passe sous 10
+  });
+  save();
+  if(show) celebrate(show, r1, r2, g);
+}
+
+function celebrate(level, r1, r2, g){
+  if(!r1){ const a = calcAll(); r1 = a.r1; r2 = a.r2; g = a.g; }
+  const avg = level==="g" ? g : level==="s2" ? r2.avg : r1.avg;
+  const name = (store.name||"").trim();
+  const custom = findCustomMessage(name);
+  const title = custom ? esc(custom) : name ? `${T("bravo")} ${esc(name)} !` : `${T("bravo")} !`;
+  const text = level==="g" ? T("celebG") : level==="s2" ? T("celebS2") : T("celebS1");
+  const big = level==="g";
+  closeModal();
+  const ov = document.createElement("div");
+  ov.className = "modal-overlay";
+  ov.innerHTML = `<div class="modal celebrate ${big?"big":""}" role="dialog" aria-modal="true">
+      <div class="cel-emoji">${big ? "🏆" : "🎉"}</div>
+      <h2 class="cel-title ${custom?"custom":""}" dir="auto">${title}</h2>
+      <p class="cel-text">${text}</p>
+      <div class="cel-avg"><span>${T("withAvg")}</span><b dir="ltr">${fmt(avg)} / 20</b></div>
+      <button class="btn gold cel-close" data-close>${T("celebClose")}</button>
+    </div>`;
+  document.body.appendChild(ov);
+  confetti(big ? 2 : 1);
+  try{ navigator.vibrate && navigator.vibrate(big ? [80,60,80,60,200] : [60,40,120]); }catch(e){}
+}
+
+/* Fenêtre de bienvenue : demande le prénom une seule fois */
+function showWelcome(){
+  closeModal();
+  const ov = document.createElement("div");
+  ov.className = "modal-overlay";
+  ov.innerHTML = `<div class="modal welcome" role="dialog" aria-modal="true">
+      <div class="cel-emoji">⚓</div>
+      <h2 class="cel-title">${T("welcomeTitle")}</h2>
+      <p class="cel-text">${T("welcomeText")}</p>
+      <input id="welcome-name" placeholder="${T("welcomePh")}" autocomplete="name" maxlength="60" dir="ltr">
+      <div class="modal-actions">
+        <button class="btn ghost-n" data-welcome="skip">${T("welcomeSkip")}</button>
+        <button class="btn gold" data-welcome="ok">${T("welcomeOk")}</button>
+      </div>
+    </div>`;
+  document.body.appendChild(ov);
+  setTimeout(()=>{ const i = document.getElementById("welcome-name"); if(i) i.focus(); }, 250);
+}
+function closeWelcome(saveName){
+  if(saveName){
+    const v = (document.getElementById("welcome-name")||{}).value || "";
+    if(v.trim()) store.name = v.trim();
+  }
+  store.welcomed = true; save(); closeModal();
+  const ni = document.getElementById("name-input"); if(ni) ni.value = store.name || "";
+}
+function closeModal(){ document.querySelectorAll(".modal-overlay").forEach(m=>m.remove()); }
+
+/* Confettis (sans librairie) */
+function confetti(power){
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = document.createElement("canvas");
+  cv.className = "confetti";
+  document.body.appendChild(cv);
+  const c = cv.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const resize = ()=>{ cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; c.setTransform(dpr,0,0,dpr,0,0); };
+  resize(); addEventListener("resize", resize);
+  const colors = ["#e0b04a","#f4d58d","#1d5fa8","#4fa3ff","#1f9d6b","#ffffff","#ff6b6b","#b388ff"];
+  const parts = [];
+  const burst = (x, y, angle, n)=>{
+    for(let i=0;i<n;i++){
+      const a = angle + (Math.random()-.5)*0.9, v = 9 + Math.random()*9;
+      parts.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, w:6+Math.random()*6, h:8+Math.random()*8,
+        r:Math.random()*Math.PI, vr:(Math.random()-.5)*0.4, color:colors[i%colors.length],
+        shape:Math.random()<.25 ? "circle" : "rect", life:0 });
+    }
+  };
+  const n = reduce ? 40 : 110*power;
+  const fire = ()=>{
+    burst(0, innerHeight, -Math.PI/3, n/2);              // canon en bas à gauche
+    burst(innerWidth, innerHeight, -2*Math.PI/3, n/2);    // canon en bas à droite
+  };
+  fire();
+  if(power>1 && !reduce){ setTimeout(fire, 700); setTimeout(()=>burst(innerWidth/2, innerHeight*0.35, -Math.PI/2, 120), 1300); }
+  let t0 = performance.now();
+  (function frame(now){
+    c.clearRect(0,0,innerWidth,innerHeight);
+    parts.forEach(p=>{
+      p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.985;
+      p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.r);
+      c.fillStyle = p.color;
+      if(p.shape==="circle"){ c.beginPath(); c.arc(0,0,p.w/2,0,Math.PI*2); c.fill(); }
+      else c.fillRect(-p.w/2, -p.h/2, p.w, p.h*Math.abs(Math.cos(p.life*0.1))+2);
+      c.restore();
+    });
+    for(let i=parts.length-1;i>=0;i--) if(parts[i].y > innerHeight+40) parts.splice(i,1);
+    if(parts.length && now - t0 < 9000) requestAnimationFrame(frame);
+    else { removeEventListener("resize", resize); cv.remove(); }
+  })(t0);
+}
+
 /* ---------------- Thème (clair / sombre) ---------------- */
 function applyTheme(){
   let dark = store.theme;
@@ -959,6 +1196,13 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-simmode]")){
     store.simMode = !store.simMode; save(); applyLang(); return;
   }
+  if(e.target.closest("[data-replay]")){ const a = calcAll(); const l = bestLevel(a.r1, a.r2, a.g); if(l) celebrate(l, a.r1, a.r2, a.g); return; }
+  const wb = e.target.closest("[data-welcome]");
+  if(wb){ closeWelcome(wb.dataset.welcome==="ok"); return; }
+  if(e.target.closest("[data-close]") || e.target.classList.contains("modal-overlay")){
+    if(document.querySelector(".modal.welcome")) closeWelcome(false); else closeModal();
+    return;
+  }
   const ex = e.target.closest("[data-export]");
   if(ex){ ex.dataset.export==="pdf" ? exportPDF() : exportImage(); return; }
   const rb = e.target.closest("[data-reset]");
@@ -988,10 +1232,16 @@ document.addEventListener("input", e=>{
   const v = num(inp.value);
   inp.classList.toggle("bad", v!==null && isNaN(v));
   (store.notes[inp.dataset.s] ||= {})[inp.dataset.k] = inp.value;
-  save(); updateAll();
+  save();
+  celebrateArmed = true; updateAll(); celebrateArmed = false;
 });
-/* Enter => next field */
+/* Enter => next field ; Échap => fermer la fenêtre */
 document.addEventListener("keydown", e=>{
+  if(e.target.id==="welcome-name" && e.key==="Enter"){ closeWelcome(true); return; }
+  if(e.key==="Escape" && document.querySelector(".modal-overlay")){
+    if(document.querySelector(".modal.welcome")) closeWelcome(false); else closeModal();
+    return;
+  }
   if(e.key==="Enter" && e.target.dataset && e.target.dataset.s){
     e.preventDefault();
     const all = [...document.querySelectorAll(".section.on input[data-s]")];
@@ -1000,5 +1250,77 @@ document.addEventListener("keydown", e=>{
 });
 
 applyLang(); applyTab();
+if(!store.welcomed && !store.name) setTimeout(showWelcome, 400);
+
+/* ---------------- Application Android (PWA) ---------------- */
+/* Enregistre le service worker pour que le site s'installe comme une application et marche hors ligne */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", ()=> navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+```
+
+## 6. `manifest.json`
+
+```json
+{
+  "name": "Calcul Moyenne — 2ème Prépa Académie Navale",
+  "short_name": "Moyenne Navale",
+  "description": "Calcule ta moyenne de 2ème année prépa à l'Académie Navale (S1, S2, moyenne générale, simulation).",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
+```
+
+## 7. `sw.js`
+
+```js
+/* =========================================
+   sw.js — Service Worker : permet au site de marcher SANS internet
+   👉 Après chaque modification du site, augmente le numéro de VERSION
+      (v1 → v2 → v3...) pour que les téléphones téléchargent la nouvelle version.
+   ========================================= */
+const VERSION = "v3";
+const CACHE = "moyenne-navale-" + VERSION;
+const FILES = [
+  "./", "./index.html", "./style.css", "./data.js", "./messages.js", "./script.js", "./manifest.json",
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
+];
+
+/* Installation : on met tous les fichiers en mémoire */
+self.addEventListener("install", e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));
+});
+
+/* Activation : on supprime les anciennes versions */
+self.addEventListener("activate", e=>{
+  e.waitUntil(
+    caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
+      .then(()=>self.clients.claim())
+  );
+});
+
+/* Requêtes : d'abord internet (pour avoir la dernière version), sinon la mémoire (hors ligne) */
+self.addEventListener("fetch", e=>{
+  if(e.request.method!=="GET") return;
+  e.respondWith(
+    fetch(e.request)
+      .then(res=>{
+        const copy = res.clone();
+        caches.open(CACHE).then(c=>c.put(e.request, copy));
+        return res;
+      })
+      .catch(()=>caches.match(e.request, { ignoreSearch:true }).then(r=> r || caches.match("./index.html")))
+  );
+});
 ```
 

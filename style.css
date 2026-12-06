@@ -194,6 +194,33 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;margin:26px 0 10px}
 .contrib{font-size:.7rem;font-weight:800;color:var(--ok);text-align:center;margin-top:3px;min-height:1em;direction:ltr}
 body.simmode .f input:placeholder-shown{border-style:dashed}
 
+
+/* ---------- Célébration & fenêtres ---------- */
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
+.modal-overlay{position:fixed;inset:0;z-index:150;background:rgba(5,12,25,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;animation:ovIn .25s ease}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);color:var(--text);border-radius:22px;padding:26px 22px 20px;width:min(380px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid var(--line);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal.celebrate{background:linear-gradient(160deg,var(--navy),var(--sea));color:#fff;border:2px solid var(--gold)}
+.modal.celebrate.big{box-shadow:0 0 0 6px rgba(224,176,74,.25),0 20px 60px rgba(0,0,0,.4)}
+.cel-emoji{font-size:3.4rem;line-height:1;animation:bounce 1s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-8px) rotate(6deg)}}
+.cel-title{font-size:1.5rem;font-weight:900;margin:10px 0 6px}
+.modal.celebrate .cel-title{color:var(--gold2)}
+.cel-title.custom{font-size:1.3rem;line-height:1.35;word-break:break-word}
+.cel-text{font-size:.95rem;opacity:.9;margin-bottom:14px;line-height:1.5}
+.cel-avg{display:flex;flex-direction:column;gap:2px;margin-bottom:16px;font-size:.85rem;opacity:.95}
+.cel-avg b{font-size:2rem;font-weight:900;color:#fff}
+.cel-close{width:100%;justify-content:center;padding:12px;font-size:1rem}
+.modal.welcome input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:1rem;text-align:center;color:var(--text);background:var(--input);outline:none;margin-bottom:14px}
+.modal.welcome input:focus{border-color:var(--sea)}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn{flex:1;justify-content:center;padding:11px}
+.btn.ghost-n{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+.btn.replay{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);margin:4px 0 6px}
+.btn.replay:hover{background:rgba(255,255,255,.24)}
+@media (max-width:520px){.btn.replay{margin:4px auto 6px}}
+
 /* ---------- Relevé (caché à l'écran, visible à l'impression) ---------- */
 #releve{display:none}
 
