@@ -3,7 +3,7 @@
    👉 Après chaque modification du site, augmente le numéro de VERSION
       (v1 → v2 → v3...) pour que les téléphones téléchargent la nouvelle version.
    ========================================= */
-const VERSION = "v3";
+const VERSION = "v6";
 const CACHE = "moyenne-navale-" + VERSION;
 const FILES = [
   "./", "./index.html", "./style.css", "./data.js", "./messages.js", "./script.js", "./manifest.json",

@@ -267,15 +267,9 @@ tr:last-child td{border-bottom:0}
 footer{text-align:center;color:var(--muted);font-size:.78rem;margin:26px 0 10px}
 
 
-/* ---------- Mode simulation par note ---------- */
-.sim-toggle{background:var(--card);color:var(--heading);border:1.5px solid var(--line)}
-.sim-toggle .sw{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;display:inline-block;transition:.2s}
-.sim-toggle .sw i{position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
-.sim-toggle.on{border-color:#8b5cf6;color:#8b5cf6}
-.sim-toggle.on .sw{background:#8b5cf6}
-.sim-toggle.on .sw i{inset-inline-start:16px}
+/* ---------- Simulation permanente (cases vides = 0) ---------- */
 .banner.sim{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.4);color:var(--text);font-weight:500}
-.contrib-info{font-size:.75rem;color:var(--muted);margin:-4px 4px 12px}
+.contrib-info{font-size:.78rem;color:var(--muted);margin:0 4px 12px;line-height:1.5}
 .contrib{font-size:.7rem;font-weight:800;color:var(--ok);text-align:center;margin-top:3px;min-height:1em;direction:ltr}
 body.simmode .f input:placeholder-shown{border-style:dashed}
 
@@ -473,7 +467,7 @@ const I18N = {
     test:"Test", tp:"TP", ds:"DS", ex:"Examen", avg:"Moyenne", coef:"coef",
     module:"Module", subject:"Matière", semAvg:"Moyenne du semestre",
     totalCoef:"Total coef", complete:"matières complètes", of:"sur",
-    provisional:"Moyenne provisoire (calculée sur les matières complètes uniquement)",
+    provisional:"Moyenne provisoire : les notes pas encore saisies comptent comme 0.",
     needExam:"Note minimale à l'examen pour avoir 10/20 :",
     impossible:"Impossible d'atteindre 10/20 dans cette matière (même avec 20 à l'examen).",
     already:"10/20 assuré même avec 0 à l'examen 👌",
@@ -496,11 +490,8 @@ const I18N = {
     s2Ok:"Admission assurée même avec 0 au Semestre 2 👌",
     s2Ko:"Même avec 20 au Semestre 2, impossible d'atteindre 10 de moyenne générale.",
     // Mode simulation par note
-    simMode:"Mode simulation", simModeOn:"Simulation activée",
-    simBanner:"Mode simulation : les cases vides comptent comme 0. Mets par exemple 15 au Test et laisse le reste vide pour voir ce que ça vaut dans la moyenne du semestre.",
-    contribInfo:"Le petit chiffre vert sous chaque note = ce qu'elle rapporte à la moyenne du semestre.",
+    contribInfo:"Les cases vides comptent comme 0 : ta moyenne monte à chaque note que tu ajoutes. Le petit chiffre vert sous chaque note = ce qu'elle rapporte à la moyenne du semestre.",
     contribTitle:"points ajoutés à la moyenne du semestre",
-    simResult:"🧪 Mode simulation activé : les notes manquantes sont comptées comme 0.",
     // Célébration
     welcomeTitle:"Bienvenue", welcomeText:"Écris ton prénom et ton nom. Une surprise t'attend quand tu réussis 🎉 (il s'affichera aussi sur ton relevé de notes).",
     welcomePh:"Prénom et nom", welcomeOk:"C'est parti 🚀", welcomeSkip:"Plus tard",
@@ -523,7 +514,7 @@ const I18N = {
     test:"اختبار", tp:"تطبيقي", ds:"فرض", ex:"امتحان", avg:"المعدل", coef:"ضارب",
     module:"الوحدة", subject:"المادة", semAvg:"معدل السداسي",
     totalCoef:"مجموع الضوارب", complete:"مواد مكتملة", of:"من",
-    provisional:"معدل مؤقت (محسوب على المواد المكتملة فقط)",
+    provisional:"معدل مؤقت : الأعداد اللي مازالت ما تحطّتش تتحسب 0.",
     needExam:"أدنى عدد في الامتحان للحصول على 10/20 :",
     impossible:"لا يمكن الوصول إلى 10/20 في هذه المادة (حتى بـ 20 في الامتحان).",
     already:"10/20 مضمونة حتى بـ 0 في الامتحان 👌",
@@ -546,14 +537,11 @@ const I18N = {
     s2Ok:"النجاح مضمون حتى بـ 0 في السداسي 2 👌",
     s2Ko:"حتى بـ 20 في السداسي 2، مستحيل توصل لـ 10 في المعدل العام.",
     // Mode simulation par note
-    simMode:"وضع المحاكاة", simModeOn:"المحاكاة مفعّلة",
-    simBanner:"وضع المحاكاة : الخانات الفارغة تتحسب 0. مثلا حط 15 في الاختبار وخلّي الباقي فارغ باش تشوف قدّاش يسوى في معدل السداسي.",
-    contribInfo:"الرقم الأخضر الصغير تحت كل عدد = قدّاش يزيد في معدل السداسي.",
+    contribInfo:"الخانات الفارغة تتحسب 0 : معدلك يطلع مع كل عدد تزيدو. الرقم الأخضر الصغير تحت كل عدد = قدّاش يزيد في معدل السداسي.",
     contribTitle:"نقاط تتزاد لمعدل السداسي",
-    simResult:"🧪 وضع المحاكاة مفعّل : الأعداد الناقصة تتحسب 0.",
     // Célébration
-    welcomeTitle:"مرحبا بيك", welcomeText:"اكتب اسمك ولقبك (بالحروف اللاتينية). فما مفاجأة تستناك كي تنجح 🎉 (ويظهر زادة في كشف الأعداد).",
-    welcomePh:"Prénom Nom", welcomeOk:"يلا نبداو 🚀", welcomeSkip:"من بعد",
+    welcomeTitle:"مرحبا بيك", welcomeText:"اكتب اسمك ولقبك. فما مفاجأة تستناك كي تنجح 🎉 (ويظهر زادة في كشف الأعداد).",
+    welcomePh:"الاسم واللقب", welcomeOk:"يلا نبداو 🚀", welcomeSkip:"من بعد",
     bravo:"مبروك", celebS1:"نجحت في السداسي 1 !", celebS2:"نجحت في السداسي 2 !",
     celebG:"ناجح ! مبروك عليك العام 🏆", withAvg:"بمعدل",
     celebClose:"شكرا 😍", replay:"عاود الاحتفال",
@@ -573,7 +561,7 @@ const I18N = {
 const KEY = "moyenne-navale-2prepa-v1";
 const PASS = 10;                   // Seuil de réussite : Admis si moyenne générale >= 10
 const SIM_TARGETS = [10, 12, 14, 16];  // Objectifs affichés dans la simulation
-let store = { lang:"fr", tab:"s1", notes:{}, theme:null, goal:"", name:"", simMode:false, welcomed:false, cel:{} };
+let store = { lang:"fr", tab:"s1", notes:{}, theme:null, goal:"", name:"", welcomed:false, cel:{} };
 function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s) store = Object.assign(store, s); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
 load();
@@ -620,40 +608,49 @@ function fieldsOf(sub){
   return f;
 }
 
-/* compute subject: returns {avg, partial, need} */
+/* Calcul d'une matière (simulation permanente : case vide = 0)
+   avg      : moyenne de la matière, cases vides comptées comme 0
+   filled   : au moins une note saisie
+   complete : toutes les notes saisies
+   partial/need : contrôle continu réel et note nécessaire à l'examen (si tout sauf l'examen est saisi) */
 function calcSubject(sub){
   const n = store.notes[sub.id] || {};
   const w = TYPES[sub.type];
+  const keys = fieldsOf(sub).map(f=>f.k);
+  const real = k => { const v = num(n[k]); return (v==null || isNaN(v)) ? null : v; };
+  const z = k => real(k) ?? 0;
+  const mean = (pfx, cnt, get) => { let t=0; for(let i=1;i<=cnt;i++){ const v=get(pfx+i); if(v==null) return null; t+=v; } return t/cnt; };
   const nt = sub.t||1, nd = sub.d||1;
-  const vals = k => { const v = num(n[k]); return (store.simMode && (v==null || isNaN(v))) ? 0 : v; };
-  const avgOf = (pfx, cnt) => {
-    let s=0; for(let i=1;i<=cnt;i++){ const v = vals(pfx+i); if(v==null||isNaN(v)) return null; s+=v; } return s/cnt;
+  const cc = get => {
+    const test = mean("t", nt, get), ds = mean("d", nd, get), tp = w.tp ? get("tp") : 0;
+    if(test==null || ds==null || tp==null) return null;
+    return test*w.test + ds*w.ds + (w.tp ? tp*w.tp : 0);
   };
-  const test = avgOf("t", nt), ds = avgOf("d", nd);
-  const tp = w.tp ? vals("tp") : 0;
-  const ex = vals("ex");
-  const ccOk = test!=null && ds!=null && (!w.tp || (tp!=null && !isNaN(tp)));
-  let partial = null, avg = null, need = null;
-  if(ccOk){
-    partial = test*w.test + ds*w.ds + (w.tp ? tp*w.tp : 0);
-    need = (10 - partial) / w.ex;
-    if(ex!=null && !isNaN(ex)) avg = partial + ex*w.ex;
-  }
-  return { avg, partial, need };
+  const filled = keys.some(k => real(k)!=null);
+  const complete = keys.every(k => real(k)!=null);
+  const avg = cc(z) + z("ex")*w.ex;
+  const partial = cc(real);
+  const need = partial!=null ? (10 - partial) / w.ex : null;
+  return { avg, partial, need, filled, complete };
 }
+/* Moyenne à afficher pour une matière ("—" si aucune note) */
+const shownAvg = s => { const r = calcSubject(s); return r.filled ? r.avg : null; };
 
 function calcSemester(key){
-  let sum=0, coefs=0, done=0, total=0, totalCoef=0;
+  let sum=0, done=0, total=0, totalCoef=0, any=false;
   const modules = SEMESTERS[key].map(m=>{
-    let ms=0, mc=0, mdone=0;
+    let ms=0, mc=0, mdone=0, many=false;
     m.subjects.forEach(s=>{
-      total++; totalCoef += s.coef;
       const r = calcSubject(s);
-      if(r.avg!=null){ sum += r.avg*s.coef; coefs += s.coef; done++; ms += r.avg*s.coef; mc += s.coef; mdone++; }
+      total++; totalCoef += s.coef; sum += r.avg*s.coef;
+      ms += r.avg*s.coef; mc += s.coef;
+      if(r.complete){ done++; mdone++; }
+      if(r.filled){ any = true; many = true; }
     });
-    return { m, avg: mc? ms/mc : null, complete: mdone===m.subjects.length };
+    return { m, avg: many ? ms/mc : null, complete: mdone===m.subjects.length };
   });
-  return { avg: coefs? sum/coefs : null, done, total, totalCoef, complete: done===total, modules };
+  // Semestre sans aucune note => "—" ; sinon les cases vides comptent comme 0
+  return { avg: any ? sum/totalCoef : null, done, total, totalCoef, complete: done===total, modules };
 }
 
 function calcAll(){
@@ -673,10 +670,8 @@ function renderSemester(key){
   const sec = document.getElementById("sec-"+key);
   const L = store.lang;
   let h = `<div class="toolbar">
-      <button class="btn sim-toggle ${store.simMode?"on":""}" data-simmode>🧪 ${T("simMode")} <span class="sw"><i></i></span></button>
       <button class="btn ghost" data-reset="${key}">↺ ${T("reset")}</button>
     </div>`;
-  if(store.simMode) h += `<div class="banner show sim"><span class="ico">🧪</span><span>${T("simBanner")}</span></div>`;
   h += `<div class="contrib-info">ⓘ ${T("contribInfo")}</div>`;
   if(key==="s2") h += `<div class="banner" id="s2-banner"></div>`;
   SEMESTERS[key].forEach((m, mi)=>{
@@ -691,7 +686,7 @@ function renderSemester(key){
       fieldsOf(s).forEach(f=>{
         const v = (store.notes[s.id]||{})[f.k] ?? "";
         h += `<div class="f${f.exam?" exam":""}"><label for="${s.id}-${f.k}">${f.lbl}</label>
-          <input id="${s.id}-${f.k}" inputmode="decimal" autocomplete="off" placeholder="${store.simMode?"0":"/20"}" data-s="${s.id}" data-k="${f.k}" value="${esc(v)}">
+          <input id="${s.id}-${f.k}" inputmode="decimal" autocomplete="off" placeholder="0" data-s="${s.id}" data-k="${f.k}" value="${esc(v)}">
           <div class="contrib" id="c-${s.id}-${f.k}" title="${T("contribTitle")}"></div></div>`;
       });
       h += `</div><div class="hint" id="hint-${s.id}"></div></div>`;
@@ -706,9 +701,10 @@ function updateSubject(s){
   const r = calcSubject(s);
   const box = document.getElementById("avg-"+s.id);
   if(!box) return;
-  box.className = "avg " + cls(r.avg);
-  box.querySelector(".v").textContent = fmt(r.avg);
-  document.getElementById("card-"+s.id).classList.toggle("done", r.avg!=null);
+  const a = r.filled ? r.avg : null;
+  box.className = "avg " + cls(a);
+  box.querySelector(".v").textContent = fmt(a);
+  document.getElementById("card-"+s.id).classList.toggle("done", r.complete);
   const hint = document.getElementById("hint-"+s.id);
   const n = store.notes[s.id]||{};
   fieldsOf(s).forEach(f=>{
@@ -718,11 +714,11 @@ function updateSubject(s){
     el.textContent = (v==null || isNaN(v)) ? "" : "+" + contribution(s, f.k, v).toFixed(2);
   });
   const exEmpty = num(n.ex)==null;
-  if(!store.simMode && r.partial!=null && exEmpty){
+  if(r.partial!=null && exEmpty){
     hint.className = "hint show";
     if(r.need > 20){ hint.classList.add("no"); hint.textContent = T("impossible"); }
     else if(r.need <= 0){ hint.classList.add("yes"); hint.textContent = T("already"); }
-    else hint.innerHTML = `${T("needExam")} <b>${fmt(Math.ceil(r.need*100)/100)}</b>`;
+    else hint.innerHTML = `${T("needExam")} <b>${fmt(Math.ceil(r.need*100 - 1e-9)/100)}</b>`;
   } else hint.className = "hint";
 }
 
@@ -734,7 +730,7 @@ function updateS2Banner(r1){
   const need = needS2(r1.avg, PASS);
   if(need <= 0){ b.className = "banner show yes"; b.innerHTML = `<span class="ico">🎉</span><span>${T("s2Ok")}</span>`; }
   else if(need > 20){ b.className = "banner show no"; b.innerHTML = `<span class="ico">⚠️</span><span>${T("s2Ko")}</span>`; }
-  else { b.className = "banner show info"; b.innerHTML = `<span class="ico">🎯</span><span>${T("s2Need")} <b>${fmt(Math.ceil(need*100)/100)}</b> ${T("s2NeedEnd")}</span>`; }
+  else { b.className = "banner show info"; b.innerHTML = `<span class="ico">🎯</span><span>${T("s2Need")} <b>${fmt(Math.ceil(need*100 - 1e-9)/100)}</b> ${T("s2NeedEnd")}</span>`; }
 }
 
 function updateAll(){
@@ -763,7 +759,7 @@ function simItemHTML(s1, target){
   let c, txt;
   if(need <= 0){ c = "ok"; txt = `<div class="nd small">${T("simOk")}</div>`; }
   else if(need > 20){ c = "ko"; txt = `<div class="nd small">${T("simKo")}</div>`; }
-  else { c = "mid"; txt = `<div class="nd">${fmt(Math.ceil(need*100)/100)}</div>`; }
+  else { c = "mid"; txt = `<div class="nd">${fmt(Math.ceil(need*100 - 1e-9)/100)}</div>`; }
   return `<div class="sim-item ${c}"><div class="tg">${T("target")} <b>${target}</b></div>${txt}</div>`;
 }
 function simCustomOut(s1){
@@ -772,7 +768,7 @@ function simCustomOut(s1){
   const need = needS2(s1, t);
   if(need <= 0) return `<span style="color:var(--ok)">${T("simOk")}</span>`;
   if(need > 20) return `<span style="color:var(--bad)">${T("simKo")}</span>`;
-  return `${T("simNeed")} <b>${fmt(Math.ceil(need*100)/100)}</b> ${T("simAtS2")}`;
+  return `${T("simNeed")} <b>${fmt(Math.ceil(need*100 - 1e-9)/100)}</b> ${T("simAtS2")}`;
 }
 function simHTML(r1){
   if(r1.avg==null) return `<div class="card sim"><div class="card-title">🔮 ${T("simTitle")}</div><div class="card-sub" style="margin:0">${T("simNoS1")}</div></div>`;
@@ -815,7 +811,7 @@ function renderResult(r1, r2, g){
       <div class="mention">${mention(g)}</div><br>
       ${g!=null && g<PASS ? `<div class="prov">${T("toPass")} <b dir="ltr">${fmt(PASS-g)}</b> ${T("points")}</div>` : ""}
       <span class="formula" dir="ltr">(2 × ${fmt(r1.avg)} + 3 × ${fmt(r2.avg)}) / 5 = ${fmt(g)}</span>
-      ${store.simMode ? `<div class="prov">${T("simResult")}</div>` : (prov && g!=null ? `<div class="prov">⚠️ ${T("provisional")}</div>` : "")}
+      ${prov && g!=null ? `<div class="prov">⚠️ ${T("provisional")}</div>` : ""}
     </div>
   </div>
   <div class="sem-cards">
@@ -842,7 +838,7 @@ function renderResult(r1, r2, g){
     r.modules.forEach(mm=>{
       h += `<tr class="modrow"><td><b>${mm.m[L]}</b></td><td class="n">${fmt(mm.avg)}</td></tr>`;
       mm.m.subjects.forEach(s=>{
-        const a = calcSubject(s).avg;
+        const a = shownAvg(s);
         h += `<tr><td style="padding-inline-start:26px;color:var(--muted)">${s[L]}</td>
           <td class="n" style="color:${a==null?'var(--muted)':a>=10?'var(--ok)':'var(--bad)'}">${fmt(a)}</td></tr>`;
       });
@@ -871,7 +867,7 @@ function renderReleveHTML(){
     h += `<h4>${T(k)}</h4><table><thead><tr><th>${T("subject")}</th><th class="n">${T("avg")}</th></tr></thead><tbody>`;
     r.modules.forEach(mm=>{
       h += `<tr class="modrow"><td>${mm.m[L]}</td><td class="n">${fmt(mm.avg)}</td></tr>`;
-      mm.m.subjects.forEach(s=>{ h += `<tr><td class="sub">${s[L]}</td><td class="n">${fmt(calcSubject(s).avg)}</td></tr>`; });
+      mm.m.subjects.forEach(s=>{ h += `<tr><td class="sub">${s[L]}</td><td class="n">${fmt(shownAvg(s))}</td></tr>`; });
     });
     h += `<tr class="semrow"><td>${T("semAvg")}</td><td class="n">${fmt(r.avg)}</td></tr></tbody></table>`;
   });
@@ -903,7 +899,7 @@ function exportImage(){
     rows.push({ t:"th" });
     r.modules.forEach(mm=>{
       rows.push({ t:"mod", label:mm.m[L], v:mm.avg });
-      mm.m.subjects.forEach(s=> rows.push({ t:"sub", label:s[L], v:calcSubject(s).avg }));
+      mm.m.subjects.forEach(s=> rows.push({ t:"sub", label:s[L], v:shownAvg(s) }));
     });
     rows.push({ t:"semavg", label:T("semAvg"), v:r.avg });
   });
@@ -997,16 +993,18 @@ function exportImage(){
 const NAME_ALIASES = {
   med:"mohamed", mohammed:"mohamed", mouhamed:"mohamed", muhammad:"mohamed", mhamed:"mohamed", mohamad:"mohamed", mohammad:"mohamed",
   amine:"amin", ameen:"amin", moamen:"moemen", mouemen:"moemen", mo2men:"moemen", momen:"moemen",
-  bahaa:"baha", baha2:"baha", akram:"akrem", wa2el:"wael", houssam:"houssem", hossem:"houssem", bechir:"bachir", bashir:"bachir",
+  bahaa:"baha", baha2:"baha", akram:"akrem", wa2el:"wael", wail:"wael", wa2il:"wael", houssam:"houssem", hossem:"houssem", bechir:"bachir", bashir:"bachir",
   achref:"achraf", ahmad:"ahmed", abdellatif:"abdelatif", haddad:"hadded", noomane:"noomen", nooman:"noomen"
 };
 /* Nettoie un nom : minuscules, sans accents, sans ponctuation, variantes unifiées */
 function nameTokens(str){
   return String(str||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9\u0600-\u06ff\s]/g," ").split(/\s+/).filter(Boolean)
+    .replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean)
     .map(t => NAME_ALIASES[t] || t);
 }
-/* Distance entre deux mots (pour accepter une petite faute de frappe) */
+/* Petits mots qu'on peut oublier ou ajouter : "ben", "el"... */
+const NAME_PARTICLES = ["ben","bin","ibn","b","el","al","ould"];
+/* Distance entre deux mots (nombre de lettres à changer / ajouter / enlever) */
 function lev(a, b){
   const d = Array.from({length:a.length+1}, (_,i)=>[i]);
   for(let j=1;j<=b.length;j++) d[0][j] = j;
@@ -1014,17 +1012,111 @@ function lev(a, b){
     d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
   return d[a.length][b.length];
 }
-/* Forme "phonétique" : ou/w → u, lettres doublées → simple (jadlaoui = jadlawi, hadded = haded) */
-const phon = w => w.replace(/ou/g,"u").replace(/w/g,"u").replace(/ee/g,"i").replace(/(.)\1+/g,"$1");
-const sameWord = (a, b) => a===b || phon(a)===phon(b) || (a.length>=5 && b.length>=5 && lev(phon(a),phon(b))<=1);
-/* Cherche le message de l'étudiant : tous les mots tapés doivent être dans UN SEUL nom de la liste */
+/* Forme "phonétique" d'un mot, pour que les différentes façons d'écrire un nom se ressemblent :
+   rouayed = roueyed = rwayed, jadlaoui = jadlawi, hadded = haddad, bel5iria = belkhiria, karkny = karkni */
+function phon(w){
+  return w
+    .replace(/3/g,"a").replace(/7/g,"h").replace(/9/g,"k").replace(/5/g,"kh").replace(/8/g,"gh").replace(/2/g,"")
+    .replace(/q/g,"k").replace(/ck/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c(?!h)/g,"k").replace(/sh/g,"ch").replace(/ph/g,"f").replace(/dh/g,"d").replace(/th/g,"t")
+    .replace(/ou|oo|w/g,"u").replace(/o/g,"u").replace(/ee|ie|y/g,"i").replace(/e/g,"a")
+    .replace(/(.)\1+/g,"$1");
+}
+const skeleton = p => p.replace(/[aiu]/g,"");     // squelette sans voyelles : ruayad -> ryd
+/* Deux mots sont "pareils" si leur forme phonétique est identique, ou presque identique pour les mots longs */
+function sameWord(a, b){
+  if(a===b) return true;
+  const pa = phon(a), pb = phon(b);
+  if(pa===pb) return true;
+  const L = Math.min(pa.length, pb.length);
+  if(L < 5) return false;                                  // mots courts (anas/anis, amin/amir) : il faut la même forme
+  if(pa[0]===pb[0] && skeleton(pa)===skeleton(pb) && skeleton(pa).length>=3 && lev(pa,pb)<=2) return true;   // même début, mêmes consonnes
+  return lev(pa, pb) <= (L >= 8 ? 2 : 1);                  // petite faute de frappe acceptée
+}
+/* Mots d'un nom de la liste + mots collés deux à deux ("benabdelatif", "medali") */
+function entryWords(name){
+  const tk = nameTokens(name);
+  const raw = String(name).toLowerCase().split(/\s+/).filter(Boolean);
+  const out = tk.slice();
+  for(let i=0;i<tk.length-1;i++) out.push(tk[i]+tk[i+1]);
+  for(let i=0;i<raw.length-1;i++) out.push(raw[i]+raw[i+1]);
+  return out;
+}
+/* ---------- Noms écrits en arabe ----------
+   On transforme les lettres arabes en lettres latines, puis on compare avec la liste.
+   En arabe les voyelles courtes ne s'écrivent pas : "مؤمن" = m-u-m-n doit correspondre à "moemen". */
+const AR_LETTERS = {
+  "ا":"a","أ":"a","إ":"a","آ":"a","ٱ":"a","ب":"b","ت":"t","ث":"t","ج":"j","ح":"h","خ":"kh","د":"d","ذ":"d",
+  "ر":"r","ز":"z","س":"s","ش":"ch","ص":"s","ض":"d","ط":"t","ظ":"d","ع":"3","غ":"gh","ف":"f","ق":"k","ك":"k",
+  "ل":"l","م":"m","ن":"n","ه":"h","ة":"a","و":"u","ي":"i","ى":"a","ئ":"i","ؤ":"u","ء":"","پ":"b","ڤ":"v","گ":"g","چ":"ch"
+};
+const AR_PARTICLES = ["بن","بنت","ابن","إبن","ولد","بو"];
+const isArabic = t => /[\u0621-\u064A]/.test(t);
+/* Découpe un nom arabe en mots translittérés : "مؤمن الطرابلسي" -> ["mumn","trablsi"] */
+function arabicTokens(str){
+  const clean = String(str||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"")   // harakat + tatweel
+    .replace(/عبد\s+ال/g,"عبدال").replace(/[^\u0621-\u064A\s]/g," ");
+  return clean.split(/\s+/).filter(t => t && !AR_PARTICLES.includes(t)).map(t=>{
+    if(t.length>3 && t.startsWith("ال")) t = t.slice(2);       // article : الطرابلسي -> طرابلسي
+    if(t.endsWith("ه") && t.length>2) t = t.slice(0,-1)+"ة";   // ه finale = ة
+    return [...t].map(c => AR_LETTERS[c] ?? "").join("").replace(/nb/g,"mb").replace(/(.)\1+/g,"$1");
+  }).filter(Boolean);
+}
+/* Forme latine "proche de l'arabe" (on garde e pour le distinguer de a) */
+function latinForAr(w){
+  return w
+    .replace(/3/g,"a").replace(/7/g,"h").replace(/9/g,"k").replace(/5/g,"kh").replace(/8/g,"gh").replace(/2/g,"")
+    .replace(/q/g,"k").replace(/ck/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c(?!h)/g,"k").replace(/sh/g,"ch")
+    .replace(/ph/g,"f").replace(/dh/g,"d").replace(/th/g,"t")
+    .replace(/(ou|oo|w)(?=[aeiouy])/g,"W")        // "ou"/"w" devant une voyelle = consonne و (rouayed, wael)
+    .replace(/ou|oo|w/g,"u").replace(/o/g,"u").replace(/ee|ie|y/g,"i")
+    .replace(/(.)\1+/g,"$1");
+}
+const LAT_V = "aeiu";
+/* Une lettre arabe et une lettre latine vont-elles ensemble ? */
+function arCompat(ar, la){
+  if(ar===la) return true;
+  if(ar==="u") return la==="W";             // و
+  if(ar==="a") return la==="e";
+  if(ar==="i") return la==="e";
+  if(ar==="3") return LAT_V.includes(la);   // ع = n'importe quelle voyelle (noomen = نعمان)
+  return false;
+}
+/* Compare un mot arabe translittéré avec un mot latin.
+   Gratuit : sauter une voyelle latine (sauf la 1ère lettre), sauter un ع. Sinon chaque différence coûte 1. */
+function arMatch(ar, latin){
+  const la = latinForAr(latin), n = ar.length, m = la.length;
+  const INF = 99, d = Array.from({length:n+1}, ()=>Array(m+1).fill(INF));
+  d[0][0] = 0;
+  for(let i=0;i<=n;i++) for(let j=0;j<=m;j++){
+    const c = d[i][j]; if(c>=INF) continue;
+    if(j<m){
+      const free = LAT_V.includes(la[j]) && j>0;          // voyelle courte latine absente en arabe
+      d[i][j+1] = Math.min(d[i][j+1], c + (free?0:1));
+    }
+    if(i<n) d[i+1][j] = Math.min(d[i+1][j], c + (ar[i]==="3"?0:1));
+    if(i<n && j<m) d[i+1][j+1] = Math.min(d[i+1][j+1], c + (arCompat(ar[i], la[j])?0:1));
+  }
+  return d[n][m] <= (n>=6 ? 1 : 0);
+}
+
+/* Cherche le message de l'étudiant : tous les mots tapés doivent ressembler aux mots d'UN SEUL nom de la liste.
+   Marche avec les lettres latines ET arabes. */
 function findCustomMessage(name){
   if(typeof CUSTOM_MESSAGES==="undefined") return null;
-  const typed = nameTokens(name);
-  if(!typed.length) return null;
+  const str = String(name||"");
+  const ar = isArabic(str) ? arabicTokens(str) : [];
+  let typed = nameTokens(str);
+  const core = typed.filter(t => !NAME_PARTICLES.includes(t));
+  if(core.length) typed = core;
+  if(!typed.length && !ar.length) return null;
+  const glued = typed.join("");
   const found = CUSTOM_MESSAGES.filter(e=>{
-    const tk = nameTokens(e.name);
-    return typed.every(t => tk.some(x => sameWord(t, x)));
+    const words = entryWords(e.name);
+    const okLatin = typed.every(t => words.some(x => sameWord(t, x)));
+    const okArabic = ar.every(t => words.some(x => arMatch(t, x)));
+    if(okLatin && okArabic) return true;
+    // nom latin tapé tout collé : "rouayedkarkni"
+    return !ar.length && typed.length===1 && glued.length>=8 && sameWord(glued, nameTokens(e.name).filter(t=>!NAME_PARTICLES.includes(t)).join(""));
   });
   return found.length===1 ? found[0].msg : null;   // 0 ou plusieurs résultats => message normal
 }
@@ -1032,13 +1124,13 @@ function findCustomMessage(name){
 /* ---------------- Célébration quand on réussit 🎉 ---------------- */
 let celebrateArmed = false;   // true seulement quand l'utilisateur vient de taper une note
 
-/* Un semestre compte comme "réussi" s'il est ≥ 10 ET complet (ou en mode simulation) */
+/* Les cases vides comptent comme 0 : une moyenne ≥ 10 est donc une réussite garantie */
 function passedLevels(r1, r2, g){
-  const ok = r => r.avg!=null && r.avg>=PASS && (r.complete || store.simMode);
+  const ok = r => r.avg!=null && r.avg>=PASS;
   return {
     s1: ok(r1),
     s2: ok(r2),
-    g: g!=null && g>=PASS && ((r1.complete && r2.complete) || store.simMode)
+    g: g!=null && g>=PASS
   };
 }
 function bestLevel(r1, r2, g){
@@ -1089,7 +1181,7 @@ function showWelcome(){
       <div class="cel-emoji">⚓</div>
       <h2 class="cel-title">${T("welcomeTitle")}</h2>
       <p class="cel-text">${T("welcomeText")}</p>
-      <input id="welcome-name" placeholder="${T("welcomePh")}" autocomplete="name" maxlength="60" dir="ltr">
+      <input id="welcome-name" placeholder="${T("welcomePh")}" autocomplete="name" maxlength="60" dir="auto">
       <div class="modal-actions">
         <button class="btn ghost-n" data-welcome="skip">${T("welcomeSkip")}</button>
         <button class="btn gold" data-welcome="ok">${T("welcomeOk")}</button>
@@ -1173,7 +1265,7 @@ function applyLang(){
   document.querySelectorAll("[data-i]").forEach(e=> e.textContent = T(e.dataset.i));
   document.querySelectorAll("[data-lang]").forEach(b=> b.classList.toggle("on", b.dataset.lang===L));
   document.title = T("title") + " — " + T("subtitle");
-  document.body.classList.toggle("simmode", !!store.simMode);
+  document.body.classList.add("simmode");
   renderSemester("s1"); renderSemester("s2");
   updateAll();
   applyTheme();
@@ -1192,9 +1284,6 @@ document.addEventListener("click", e=>{
   if(e.target.closest("#theme-btn")){
     store.theme = document.body.classList.contains("dark") ? "light" : "dark";
     save(); applyTheme(); return;
-  }
-  if(e.target.closest("[data-simmode]")){
-    store.simMode = !store.simMode; save(); applyLang(); return;
   }
   if(e.target.closest("[data-replay]")){ const a = calcAll(); const l = bestLevel(a.r1, a.r2, a.g); if(l) celebrate(l, a.r1, a.r2, a.g); return; }
   const wb = e.target.closest("[data-welcome]");
@@ -1289,7 +1378,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
    👉 Après chaque modification du site, augmente le numéro de VERSION
       (v1 → v2 → v3...) pour que les téléphones téléchargent la nouvelle version.
    ========================================= */
-const VERSION = "v3";
+const VERSION = "v6";
 const CACHE = "moyenne-navale-" + VERSION;
 const FILES = [
   "./", "./index.html", "./style.css", "./data.js", "./messages.js", "./script.js", "./manifest.json",

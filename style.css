@@ -182,15 +182,9 @@ tr:last-child td{border-bottom:0}
 footer{text-align:center;color:var(--muted);font-size:.78rem;margin:26px 0 10px}
 
 
-/* ---------- Mode simulation par note ---------- */
-.sim-toggle{background:var(--card);color:var(--heading);border:1.5px solid var(--line)}
-.sim-toggle .sw{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;display:inline-block;transition:.2s}
-.sim-toggle .sw i{position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
-.sim-toggle.on{border-color:#8b5cf6;color:#8b5cf6}
-.sim-toggle.on .sw{background:#8b5cf6}
-.sim-toggle.on .sw i{inset-inline-start:16px}
+/* ---------- Simulation permanente (cases vides = 0) ---------- */
 .banner.sim{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.4);color:var(--text);font-weight:500}
-.contrib-info{font-size:.75rem;color:var(--muted);margin:-4px 4px 12px}
+.contrib-info{font-size:.78rem;color:var(--muted);margin:0 4px 12px;line-height:1.5}
 .contrib{font-size:.7rem;font-weight:800;color:var(--ok);text-align:center;margin-top:3px;min-height:1em;direction:ltr}
 body.simmode .f input:placeholder-shown{border-style:dashed}
 
